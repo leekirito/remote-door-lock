@@ -14,3 +14,15 @@ button{font:700 1rem system-ui;color:#0d2521;background:#89e3cd;border:0;border-
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible{outline:3px solid white;outline-offset:4px}
 footer{font-size:.9rem}
+.panel-heading,.actions,.phone-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.panel-heading,.phone-row{justify-content:space-between}
+.actions{align-items:end}
+.muted{color:#b4c7d3;margin:.6rem 0 .9rem}
+.secondary{background:#223847;color:#ecf7fc;border:1px solid #48606f}
+label{display:grid;gap:.25rem;font-size:.9rem;color:#b4c7d3}
+input,select{background:#0e1921;color:#eff8fc;border:1px solid #48606f;border-radius:8px;padding:.6rem;min-height:44px;font:inherit;max-width:100%}
+input{width:min(14rem,100%)}
+.phone-list{padding:0;margin:.8rem 0;list-style:none}
+.phone-row{border-top:1px solid #314654;padding:.75rem 0}
+.phone-row span{overflow-wrap:anywhere;max-width:100%}
+h3{margin:1rem 0 .35rem}

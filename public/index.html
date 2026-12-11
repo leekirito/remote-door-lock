@@ -1,3 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ESP32 bench dashboard</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body><main><header><p class="eyebrow">ESP32 / BENCH TEST</p><span class="tag" id="mode">Checking mode…</span></header><h1>Sleep &amp; wake dashboard</h1><p class="intro">Send a test ping and wait for the board's next check-in. No door hardware is controlled.</p><section><p class="eyebrow">LATEST TEST</p><h2 id="state" role="status" aria-live="polite">Ready</h2><p id="detail">No ping sent from this page yet.</p><button type="button" id="send" disabled>Send test ping</button></section><footer>Pending means the request was sent, not that the ESP32 received it.</footer></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 door lock bench</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body><main>
+<header><p class="eyebrow">ESP32 / BENCH TEST</p><span class="tag">NO HARDWARE CONTROL</span></header>
+<h1>Door lock dashboard</h1>
+<p class="intro">Try lock controls and phone presence without moving a real latch.</p>
+<section aria-labelledby="lock-heading">
+  <div class="panel-heading"><p class="eyebrow">DOOR LOCK</p><span class="tag">SIMULATION</span></div>
+  <h2 id="lock-heading" aria-live="polite">Locked</h2>
+  <p id="demo-door-state" class="muted">Door shut</p>
+  <div class="actions"><button type="button" id="demo-unlock">Unlock</button><button type="button" id="demo-lock" class="secondary">Lock</button><button type="button" id="demo-door" class="secondary">Simulate door opening</button></div>
+  <p id="demo-note" class="muted" role="status">Changes here stay in this browser.</p>
+</section>
+<section aria-labelledby="phones-heading">
+  <div class="panel-heading"><p class="eyebrow">PRESENCE</p><span class="tag">SIMULATION</span></div>
+  <h2 id="phones-heading">Registered phones</h2>
+  <p class="muted">Add a demo phone and toggle Near or Away. This does not pair a real phone or change the ESP32’s allowlist.</p>
+  <form id="phone-form" class="actions">
+    <label>Phone name<input name="phone" required maxlength="40" placeholder="e.g. Henry’s phone"></label>
+    <label>Platform<select name="platform"><option>Android</option><option>iPhone</option></select></label>
+    <button type="submit">Add demo phone</button>
+  </form>
+  <p id="phone-note" class="muted" role="status"></p>
+  <ul id="phone-list" class="phone-list"></ul>
+  <p id="demo-power" class="muted" aria-live="polite">ESP32 model: sleep eligible (no phone nearby).</p>
+</section>
+<section aria-labelledby="connection-heading">
+  <div class="panel-heading"><p class="eyebrow">ESP32 CONNECTION</p><span class="tag" id="mode">Checking mode…</span></div>
+  <h2 id="connection-heading">Cloud check-in</h2>
+  <h3 id="state" role="status" aria-live="polite">Ready</h3>
+  <p id="detail">Check whether the board can receive and acknowledge a request. This test does not change the lock.</p>
+  <button type="button" id="send" class="secondary" disabled>Check ESP32 connection</button>
+</section>
+</main></body></html>
