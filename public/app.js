@@ -13,37 +13,52 @@ function show(label, description) {
   state.textContent = label;
   detail.textContent = description;
 }
-async function poll(id) {
-  const until = Date.now() + 120_000;
+const remoteLock = document.querySelector("#remote-lock");
+const remoteUnlock = document.querySelector("#remote-unlock");
+const remoteState = document.querySelector("#remote-state");
+const buttons = [btn, remoteLock, remoteUnlock];
+const enable = enabled => buttons.forEach(button => { button.disabled = !enabled; });
+
+async function poll(id, action, expiresAt, update) {
   let aPollWorked = false;
+  // Allow one final check after expiry for an acknowledgement already in the feed.
   do {
     try {
-      const reply = await request("/api/status?id=" + encodeURIComponent(id));
+      const reply = await request("/api/status?id=" + encodeURIComponent(id) + "&action=" + action);
       aPollWorked = true;
       if (reply.confirmed) {
-        show("Confirmed", "Matching reply: SLEEP_PONG:" + id);
+        update("Confirmed", "ESP32 reply: " + reply.value);
         return;
       }
     } catch {
-      show("Pending", "Could not check for the reply yet. Retrying…");
+      update("Pending", "Could not check for the reply yet. Retrying…");
     }
+    if (Date.now() >= expiresAt) break;
     await pause(5000);
-  } while (Date.now() < until);
-  show("No reply yet", aPollWorked ? "No matching reply arrived within two minutes. Check the ESP32's Serial Monitor." : "Could not read the status feed. Check the backend or Adafruit IO connection.");
+  } while (true);
+  update("No confirmation", aPollWorked ? "The test window ended without a matching reply. Check Serial Monitor." : "Could not read the status feed. Check the backend connection.");
 }
-btn.onclick = async () => {
-  btn.disabled = true;
-  show("Sending", "Posting a test request…");
+
+async function runTest(action) {
+  const update = action === "ping" ? show : (label, detail) => {
+    remoteState.textContent = label + " · " + detail;
+  };
+  enable(false);
+  update("Sending", "Posting a bench request…");
   try {
-    const { id, reused } = await request("/api/ping", { method: "POST", headers: { "X-Bench-Request": "ping" } });
-    show("Pending", (reused ? "Still waiting for " : "Sent ") + "SLEEP_PING:" + id + ". Waiting for its matching reply.");
-    await poll(id);
-  } catch (err) { show("Could not send", err.message); }
-  finally { btn.disabled = false; }
-};
+    const route = action === "ping" ? "/api/ping" : "/api/bench/" + action;
+    const { id, reused, expiresAt } = await request(route, { method: "POST", headers: { "X-Bench-Request": action } });
+    update("Pending", (reused ? "Still waiting for request " : "Sent request ") + id + ".");
+    await poll(id, action, expiresAt || Date.now() + 120000, update);
+  } catch (err) { update("Could not send", err.message); }
+  finally { enable(true); }
+}
+btn.onclick = () => runTest("ping");
+remoteLock.onclick = () => runTest("lock");
+remoteUnlock.onclick = () => runTest("unlock");
 request("/api/mode").then(({ mock }) => {
   mode.textContent = mock ? "LOCAL SIMULATION" : "ADAFRUIT IO";
-  btn.disabled = false;
+  enable(true);
 }).catch(() => show("Unavailable", "The dashboard could not connect to its backend."));
 
 /* Browser-only demonstration. No demo state or actions reach /api or a lock. */

@@ -7,12 +7,19 @@
 <body><main>
 <header><p class="eyebrow">ESP32 / BENCH TEST</p><span class="tag">NO HARDWARE CONTROL</span></header>
 <h1>Door lock dashboard</h1>
-<p class="intro">Try lock controls and phone presence without moving a real latch.</p>
+<p class="intro">Send simulated lock commands to the ESP32, or explore phone presence in the local demo.</p>
+<section aria-labelledby="remote-heading">
+  <div class="panel-heading"><p class="eyebrow">ESP32 TEST CONTROLS</p><span class="tag">NO LATCH</span></div>
+  <h2 id="remote-heading">Lock and unlock</h2>
+  <p class="muted">These requests change only the test state in the ESP32 sketch. They are never sent to a physical lock.</p>
+  <div class="actions"><button type="button" id="remote-unlock" disabled>Unlock (ESP32 test)</button><button type="button" id="remote-lock" class="secondary" disabled>Lock (ESP32 test)</button></div>
+  <p id="remote-state" class="muted" role="status">Ready for a test request.</p>
+</section>
 <section aria-labelledby="lock-heading">
-  <div class="panel-heading"><p class="eyebrow">DOOR LOCK</p><span class="tag">SIMULATION</span></div>
+  <div class="panel-heading"><p class="eyebrow">LOCAL DOOR DEMO</p><span class="tag">SIMULATION</span></div>
   <h2 id="lock-heading" aria-live="polite">Locked</h2>
   <p id="demo-door-state" class="muted">Door shut</p>
-  <div class="actions"><button type="button" id="demo-unlock">Unlock</button><button type="button" id="demo-lock" class="secondary">Lock</button><button type="button" id="demo-door" class="secondary">Simulate door opening</button></div>
+  <div class="actions"><button type="button" id="demo-unlock">Unlock demo</button><button type="button" id="demo-lock" class="secondary">Lock demo</button><button type="button" id="demo-door" class="secondary">Simulate door opening</button></div>
   <p id="demo-note" class="muted" role="status">Changes here stay in this browser.</p>
 </section>
 <section aria-labelledby="phones-heading">
